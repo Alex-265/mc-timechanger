@@ -4,7 +4,7 @@
 
 A Minecraft NeoForge & Fabric mod, that allows you to change client-side time and weather using a simple user interface.
 
-![Screenshot of the in-game config with options for time and weather](https://cdn.modrinth.com/data/cached_images/256983ad8664f78ec5a0cc98cdca7b1adff9b9b0_0.webp)
+![Screenshot of the in-game config with options for time and weather](https://cdn.modrinth.com/data/cached_images/1662e543172422d8a57689b389f60b5d091dfbbe_0.webp)
 
 ### Features
 - Weather and Time configurable through a GUI, which can be opened by pressing N (default keybinding)
