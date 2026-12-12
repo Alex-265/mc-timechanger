@@ -17,8 +17,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 //? if <26.3 {
-import org.lwjgl.glfw.GLFW;
-//?}
+/*import org.lwjgl.glfw.GLFW;
+*///?}
 
 public class TimeChangerClient implements ClientModInitializer {
     private static KeyMapping keyBinding;
@@ -32,22 +32,22 @@ public class TimeChangerClient implements ClientModInitializer {
         *///?}
                 "key.timechanger.openconfig",
                 //? if >=26.3 {
-                /*InputConstants.Type.KEYBOARD,
+                InputConstants.Type.KEYBOARD,
                 InputConstants.KEY_N,
-                *///?} else {
-                InputConstants.Type.KEYSYM,
+                //?} else {
+                /*InputConstants.Type.KEYSYM,
                 GLFW.GLFW_KEY_N,
-                //?}
+                *///?}
                 new KeyMapping.Category(Identifier.fromNamespaceAndPath(Constants.MOD_ID,"name"))
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (keyBinding.consumeClick()) {
                 //? if >=26.2 {
-                /*Minecraft.getInstance().setScreenAndShow(new ConfigScreen(Component.empty()));
-                *///?} else {
-                Minecraft.getInstance().setScreen(new ConfigScreen(Component.empty()));
-                //?}
+                Minecraft.getInstance().setScreenAndShow(new ConfigScreen(Component.empty()));
+                //?} else {
+                /*Minecraft.getInstance().setScreen(new ConfigScreen(Component.empty()));
+                *///?}
             }
         });
 

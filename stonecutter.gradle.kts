@@ -1,9 +1,11 @@
 plugins {
     id("dev.kikugie.stonecutter")
+    // Share IDEA extension classes between Loom and ModDev during IntelliJ sync.
+    id("org.jetbrains.gradle.plugin.idea-ext") version "1.3" apply false
     id("me.modmuss50.mod-publish-plugin") version "2.2.0" apply false
 }
 
-stonecutter active "26.1.2-fabric"
+stonecutter active "26.4-fabric"
 
 stonecutter parameters {
     val (version, loader) = current.project.split('-', limit = 2)
@@ -17,7 +19,7 @@ stonecutter parameters {
     }
 }
 
-val releaseTargets = listOf("1.21.11", "26.1.2", "26.2", "26.3")
+val releaseTargets = listOf("1.21.11", "26.1.2", "26.2", "26.3", "26.4")
     .flatMap { version -> listOf("$version-fabric", "$version-neoforge") }
 val publishDryRun = providers.gradleProperty("publishDryRun").map(String::toBoolean).orElse(false)
 

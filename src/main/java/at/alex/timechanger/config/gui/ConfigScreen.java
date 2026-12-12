@@ -13,7 +13,11 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 *///?}
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
+//? if >=26.4 {
+import net.minecraft.client.gui.GuiPipeline;
+//?} else {
+/*import net.minecraft.client.renderer.RenderPipelines;
+*///?}
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -54,19 +58,19 @@ public class ConfigScreen extends Screen {
         );
 
         //? if >=26.2 {
-        /*addTitle(y, Component.literal("Set Time & Weather").withoutShadow().withColor(FONT_COLOR));
-        *///?} else {
-        addTitle(y, Component.literal("Set Time & Weather"));
-        //?}
+        addTitle(y, Component.literal("Set Time & Weather").withoutShadow().withColor(FONT_COLOR));
+        //?} else {
+        /*addTitle(y, Component.literal("Set Time & Weather"));
+        *///?}
         y += 8 + 10;
 
         this.addRenderableWidget(
                 Checkbox.builder(
                         //? if >=26.2 {
-                        /*Component.literal("Set Time").withoutShadow().withColor(FONT_COLOR), font)
-                        *///?} else {
-                        Component.literal("Set Time"), font)
-                        //?}
+                        Component.literal("Set Time").withoutShadow().withColor(FONT_COLOR), font)
+                        //?} else {
+                        /*Component.literal("Set Time"), font)
+                        *///?}
                         .selected(CommonClass.CONFIG.timeEnabled)
                         .onValueChange(((checkbox, b) -> {
                                     CommonClass.CONFIG.timeEnabled = b;
@@ -82,10 +86,10 @@ public class ConfigScreen extends Screen {
         this.addRenderableWidget(
                 Checkbox.builder(
                         //? if >=26.2 {
-                        /*Component.literal("Set Weather").withoutShadow().withColor(FONT_COLOR), font)
-                        *///?} else {
-                        Component.literal("Set Weather"), font)
-                        //?}
+                        Component.literal("Set Weather").withoutShadow().withColor(FONT_COLOR), font)
+                        //?} else {
+                        /*Component.literal("Set Weather"), font)
+                        *///?}
                         .pos(posLeft + 20, y)
                         .selected(CommonClass.CONFIG.weatherEnabled)
                         .onValueChange(((checkbox, b) -> {
@@ -112,8 +116,21 @@ public class ConfigScreen extends Screen {
                 font));
     }
 
-    //? if >=26.1 {
+    //? if >=26.4 {
     @Override
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, posLeft, posTop, 0, 0, sizeX, sizeY, 248, 256);
+        super.extractRenderState(guiGraphics);
+    }
+
+    @Override
+    public void extractPanorama(GuiGraphicsExtractor guiGraphics) {
+        if (Minecraft.getInstance().level == null) {
+            super.extractPanorama(guiGraphics);
+        }
+    }
+    //?} else if >=26.1 {
+    /*@Override
     public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
         guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, posLeft, posTop, 0, 0, sizeX, sizeY, 248, 256);
         super.extractRenderState(guiGraphics, mouseX, mouseY, delta);
@@ -126,7 +143,7 @@ public class ConfigScreen extends Screen {
             super.extractPanorama(guiGraphics, partialTick);
         }
     }
-    //?} else {
+    *///?} else {
     /*@Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float delta) {
         guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, posLeft, posTop, 0, 0, sizeX, sizeY, 248, 256);
@@ -150,9 +167,9 @@ public class ConfigScreen extends Screen {
     public void onClose() {
         CommonClass.CONFIG.save();
         //? if >=26.2 {
-        /*this.minecraft.setScreenAndShow(this.previousScreen);
-        *///?} else {
-        this.minecraft.setScreen(this.previousScreen);
-        //?}
+        this.minecraft.setScreenAndShow(this.previousScreen);
+        //?} else {
+        /*this.minecraft.setScreen(this.previousScreen);
+        *///?}
     }
 }

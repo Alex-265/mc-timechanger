@@ -3,11 +3,18 @@ package at.alex.timechanger.command.impl;
 import at.alex.timechanger.CommonClass;
 import at.alex.timechanger.command.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
+
+//? if >=26.4 {
+import static net.minecraft.commands.arguments.IntegerArgument.integer;
+import static net.minecraft.commands.arguments.IntegerArgument.getInteger;
+//?} else {
+/*import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
+import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
+*///?}
 
 public class TimeClientCommand extends Command {
     @Override
@@ -24,8 +31,8 @@ public class TimeClientCommand extends Command {
                 })
         );
         command.then(LiteralArgumentBuilder.<T>literal("add")
-                .then((ArgumentBuilder<T, ?>) Commands.argument("time", IntegerArgumentType.integer(0, 24000)).executes(context -> {
-                    int time = IntegerArgumentType.getInteger(context, "time") + CommonClass.CONFIG.time;
+                .then((ArgumentBuilder<T, ?>) Commands.argument("time", integer(0, 24000)).executes(context -> {
+                    int time = getInteger(context, "time") + CommonClass.CONFIG.time;
                     CommonClass.CONFIG.time = time % 24001;
 
                     sendMessageToPlayer(Component.translatable("commands.timeweatherchanger.time.set", CommonClass.CONFIG.time));
@@ -50,8 +57,8 @@ public class TimeClientCommand extends Command {
                     setTimeAndEnable(6000);
                     sendMessageToPlayer(Component.translatable("commands.timeweatherchanger.time.set", 6000));
                     return 1;
-                })).then((ArgumentBuilder<T, ?>) Commands.argument("time", IntegerArgumentType.integer(0, 24000)).executes(context -> {
-                    setTimeAndEnable(IntegerArgumentType.getInteger(context, "time"));
+                })).then((ArgumentBuilder<T, ?>) Commands.argument("time", integer(0, 24000)).executes(context -> {
+                    setTimeAndEnable(getInteger(context, "time"));
                     sendMessageToPlayer(Component.translatable("commands.timeweatherchanger.time.set", 6000));
                     return 1;
                 }))
